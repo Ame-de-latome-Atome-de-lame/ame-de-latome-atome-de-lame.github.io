@@ -518,8 +518,8 @@ const update=()=>{
   for(const card of matching){const name=card.dataset.collection||'Sans collection';if(!firstByCollection.has(name))firstByCollection.set(name,card)}
   shown=[...firstByCollection.entries()].sort((a,b)=>{if(sort.value==='count'){const difference=(collectionCounts.get(b[0])||0)-(collectionCounts.get(a[0])||0);if(difference)return difference}return a[0].localeCompare(b[0],'fr')}).map(entry=>entry[1]);
  }
- const visible=new Set(shown);
- for(const card of cards){card.hidden=!visible.has(card);card.setAttribute('aria-label',select.value?'Agrandir : '+(card.querySelector('img')?.alt||'Œuvre'):'Ouvrir la collection : '+(card.dataset.collection||'Sans collection'));}
+ const visible=new Set(shown),orderByCard=new Map(shown.map((card,index)=>[card,index]));
+ for(const card of cards){card.hidden=!visible.has(card);card.style.order=String(orderByCard.get(card)??9999);card.setAttribute('aria-label',select.value?'Agrandir : '+(card.querySelector('img')?.alt||'Œuvre'):'Ouvrir la collection : '+(card.dataset.collection||'Sans collection'));}
  const viewTools=document.getElementById('collection-view-tools');
  const viewCount=document.getElementById('collection-view-count');
  viewTools.hidden=!select.value;
