@@ -435,7 +435,7 @@ filter:drop-shadow(0 4px 5px #01060999)}
 <button data-explore="passages" aria-pressed="false">Passages</button>
 <button data-explore="reseaux" aria-pressed="false">Réseaux</button></div>
 <div class="explore-panel"><article class="explore-half"><span class="explore-label">MICRO / ORGANIK</span><h3 id="explore-small-title">Les nervures d'une feuille</h3><p id="explore-small-text">Un dessin ramifié distribue l'eau et les ressources dans le vivant.</p></article><article class="explore-half"><span class="explore-label">MÉGA / COSMIK</span><h3 id="explore-big-title">Le réseau d'un fleuve</h3><p id="explore-big-text">À grande échelle, des cours d'eau peuvent présenter des bifurcations visuellement comparables.</p></article></div>
-<p class="explore-hint">Ces rapprochements sont artistiques : une ressemblance visuelle ne prouve pas une cause commune.</p></div></section><section id="images" class="section dark"><div class="shell"><div class="sectionhead"><div class="eyebrow">Galerie vivante</div><h2>Images & collections</h2><p class="intro">Les créations ajoutées dans l'administration apparaissent ici automatiquement depuis Supabase.</p></div><div class="museum-toolbar"><label class="sr" for="museum-filter">Collection</label><select id="museum-filter"><option value="">Toutes les collections</option></select><label class="sr" for="museum-search">Rechercher</label><input id="museum-search" type="search" placeholder="Rechercher une œuvre…"></div><p class="museum-caption">Sélectionne une œuvre pour l'observer en grand, comme dans un musée.</p><div id="gallery" class="gallery"><div class="empty">Chargement des créations…</div></div><p id="gallery-status" aria-live="polite" style="text-align:center;color:#d6bd93"></p></div></section>
+<p class="explore-hint">Ces rapprochements sont artistiques : une ressemblance visuelle ne prouve pas une cause commune.</p></div></section><section id="images" class="section dark"><div class="shell"><div class="sectionhead"><div class="eyebrow">Galerie vivante</div><h2>Images & collections</h2><p class="intro">Les œuvres déposées dans l’atelier rejoignent la galerie et tracent peu à peu les constellations de la Mythologie Cosmik.</p></div><div class="museum-toolbar"><label class="sr" for="museum-filter">Collection</label><select id="museum-filter"><option value="">Aperçu : une image par collection</option><option value="__all__">Toutes les œuvres</option></select><label class="sr" for="museum-search">Rechercher</label><input id="museum-search" type="search" placeholder="Rechercher une œuvre…"></div><p class="museum-caption">Une image par collection pour commencer. Choisis une collection pour voir toutes ses œuvres.</p><div id="gallery" class="gallery"><div class="empty">Chargement des créations…</div></div><p id="gallery-status" aria-live="polite" style="text-align:center;color:#d6bd93"></p></div></section>
 <section id="textes" class="section light"><div class="shell"><div class="sectionhead"><div class="eyebrow">Fragments de pensée</div><h2>Textes & réflexions</h2></div><div class="reading"><blockquote>« De l'infiniment petit à l'immensément grand, les formes se répondent. Ce ne sont pas des preuves, mais des invitations à regarder autrement. »</blockquote><p>L’ÂME DE L’ATOME — L’ATOME DE L’ÂME est une œuvre de regard, de passage et de question. Elle explore les correspondances comme un langage artistique, poétique et symbolique.</p><p class="signature">— Vegan Stratégik</p></div></div></section>
 <section id="experiences" class="section dark"><div class="shell"><div class="sectionhead"><div class="eyebrow">Œuvre vivante</div><h2>Expériences interactives</h2><p class="intro">Un premier espace pour laisser l'œuvre ouvrir des questions. D'autres expériences pourront s'ajouter progressivement.</p></div><div class="experience"><div class="eyebrow">Une question pour traverser</div><p id="prompt">Quelle forme du vivant te rappelle un paysage cosmique ?</p><button class="btn" id="next-question">Une autre question ↻</button></div></div></section><section id="passage" class="section light"><div class="shell"><div class="sectionhead"><div class="eyebrow">Sphère V</div><h2>Le Passage</h2><p class="intro">Un seuil entre deux perceptions. Observer un détail, changer d'échelle, revenir à l'ensemble : l'œuvre se découvre par traversées successives.</p></div><div class="buttons"><a class="btn" href="#experiences">Traverser par une question →</a></div></div></section>
 <section id="communaute" class="section dark"><div class="shell"><div class="sectionhead"><div class="eyebrow">Œuvre en devenir</div><h2>Communauté</h2><p class="intro">Un espace destiné aux échanges et aux regards des visiteurs. Les contributions publiques seront ajoutées dans une prochaine étape.</p></div></div></section>
@@ -469,9 +469,27 @@ museumDialog.addEventListener('click',e=>{if(e.target===museumDialog)museumDialo
 function setupMuseumFilters(){
 const cards=[...document.querySelectorAll('#gallery .gallery-card')];
 const select=document.getElementById('museum-filter'),search=document.getElementById('museum-search');
-[...new Set(cards.map(x=>x.dataset.collection).filter(Boolean))].sort().forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;select.append(o)});
-const update=()=>{let visible=0;for(const c of cards){const ok=(!select.value||c.dataset.collection===select.value)&&c.dataset.search.includes(search.value.toLowerCase().trim());c.hidden=!ok;if(ok)visible++}document.getElementById('gallery-status').textContent=visible+' œuvre(s) affichée(s).'};
-select.addEventListener('change',update);search.addEventListener('input',update);
+const allOption=select.querySelector('option[value="__all__"]');
+if(allOption)allOption.textContent='Toutes les œuvres ('+cards.length+')';
+[...new Set(cards.map(x=>x.dataset.collection).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr')).forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;select.append(o)});
+const update=()=>{
+ const query=search.value.toLowerCase().trim();
+ const matching=cards.filter(c=>c.dataset.search.includes(query));
+ let shown=[];
+ if(select.value==='__all__')shown=matching;
+ else if(select.value)shown=matching.filter(c=>c.dataset.collection===select.value);
+ else{
+  const firstByCollection=new Map();
+  for(const card of matching){const name=card.dataset.collection||'Sans collection';if(!firstByCollection.has(name))firstByCollection.set(name,card)}
+  shown=[...firstByCollection.entries()].sort((a,b)=>a[0].localeCompare(b[0],'fr')).map(entry=>entry[1]);
+ }
+ const visible=new Set(shown);
+ for(const card of cards)card.hidden=!visible.has(card);
+ if(select.value==='__all__')status.textContent=shown.length+' œuvre(s) affichée(s).';
+ else if(select.value)status.textContent=shown.length+' œuvre(s) dans « '+select.value+' ».';
+ else status.textContent=shown.length+' collection(s) · une image chacune.';
+};
+select.addEventListener('change',update);search.addEventListener('input',update);update();
 }
 </script><script id="eclats-real-menu-js">
 (()=>{
