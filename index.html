@@ -793,4 +793,4 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)fin
  fetch('https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query='+query+'&format=json',{signal:controller.signal,headers:{Accept:'application/json'}}).then(r=>{if(!r.ok)throw Error('NASA archive unavailable');return r.json()}).then(rows=>{clearTimeout(timer);if(!Array.isArray(rows))throw Error('Unexpected NASA response');setWorlds(rows.map(r=>({name:r.pl_name,host:r.hostname,radius:r.pl_rade,period:r.pl_orbper,axis:r.pl_orbsmax})),true)}).catch(()=>{clearTimeout(timer);setWorlds(fallback,false)});
 })();
 </script>
-</body></html>
+</html>
