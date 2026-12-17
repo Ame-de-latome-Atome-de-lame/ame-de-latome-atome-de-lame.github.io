@@ -53,6 +53,11 @@ main>.section{scroll-margin-top:80px}
 .gallery-card .inner{border-top:1px solid #d1ac6e}
 .gallery-card:focus-visible{outline:3px solid #fff0bd}
 .museum-caption{color:#d6b982;font-size:14px;text-align:center;margin:0 0 24px}
+.collection-view-tools{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:-10px auto 22px}
+.collection-view-tools[hidden]{display:none!important}
+.collection-view-tools button{border:1px solid #b89457;background:#102631;color:#f6d8a0;padding:9px 14px;border-radius:5px;font:inherit;cursor:pointer}
+.collection-view-tools button:hover{background:#203946}
+.collection-view-count{color:#e6c982;font:14px Cinzel,serif;letter-spacing:.04em}
 .museum-dialog{border:2px solid #d7b577;background:#0e202a;color:#f7e5c5;padding:16px;max-width:min(1100px,96vw);max-height:94dvh;box-shadow:0 0 0 7px #624524,0 30px 100px #000b}
 .museum-dialog::backdrop{background:#020a10e8;backdrop-filter:blur(7px)}
 .museum-dialog img{max-height:70dvh;max-width:100%;object-fit:contain;margin:auto}
@@ -447,7 +452,7 @@ filter:drop-shadow(0 4px 5px #01060999)}
 <button data-explore="passages" aria-pressed="false">Passages</button>
 <button data-explore="reseaux" aria-pressed="false">Réseaux</button></div>
 <div class="explore-panel"><article class="explore-half"><span class="explore-label">MICRO / ORGANIK</span><h3 id="explore-small-title">Les nervures d'une feuille</h3><p id="explore-small-text">Un dessin ramifié distribue l'eau et les ressources dans le vivant.</p></article><article class="explore-half"><span class="explore-label">MÉGA / COSMIK</span><h3 id="explore-big-title">Le réseau d'un fleuve</h3><p id="explore-big-text">À grande échelle, des cours d'eau peuvent présenter des bifurcations visuellement comparables.</p></article></div>
-<p class="explore-hint">Ces rapprochements sont artistiques : une ressemblance visuelle ne prouve pas une cause commune.</p></div></section><section id="images" class="section dark"><div class="shell"><div class="sectionhead"><div class="eyebrow">Galerie vivante</div><h2>Images & collections</h2><p class="intro">Les œuvres déposées dans l’atelier rejoignent la galerie et tracent peu à peu les constellations de la Mythologie Cosmik.</p></div><div class="museum-toolbar"><label class="sr" for="museum-filter">Collection</label><select id="museum-filter"><option value="">Aperçu : une image par collection</option><option value="__all__">Toutes les œuvres</option></select><label class="sr" for="museum-search">Rechercher</label><input id="museum-search" type="search" placeholder="Rechercher une œuvre…"></div><p class="museum-caption">Une image par collection pour commencer. Choisis une collection pour voir toutes ses œuvres.</p><div id="gallery" class="gallery"><div class="empty">Chargement des créations…</div></div><p id="gallery-status" aria-live="polite" style="text-align:center;color:#d6bd93"></p></div></section>
+<p class="explore-hint">Ces rapprochements sont artistiques : une ressemblance visuelle ne prouve pas une cause commune.</p></div></section><section id="images" class="section dark"><div class="shell"><div class="sectionhead"><div class="eyebrow">Galerie vivante</div><h2>Images & collections</h2><p class="intro">Les œuvres déposées dans l’atelier rejoignent la galerie et tracent peu à peu les constellations de la Mythologie Cosmik.</p></div><div class="museum-toolbar"><label class="sr" for="museum-filter">Collection</label><select id="museum-filter"><option value="">Aperçu : une image par collection</option><option value="__all__">Toutes les œuvres</option></select><label class="sr" for="museum-search">Rechercher</label><input id="museum-search" type="search" placeholder="Rechercher une œuvre…"></div><p class="museum-caption">Une image par collection pour commencer. Choisis une collection pour voir toutes ses œuvres.</p><div id="collection-view-tools" class="collection-view-tools" hidden><button id="back-to-collections" type="button">← Retour aux collections</button><span id="collection-view-count" class="collection-view-count" aria-live="polite"></span></div><div id="gallery" class="gallery"><div class="empty">Chargement des créations…</div></div><p id="gallery-status" aria-live="polite" style="text-align:center;color:#d6bd93"></p></div></section>
 <section id="textes" class="section light"><div class="shell"><div class="sectionhead"><div class="eyebrow">Fragments de pensée</div><h2>Textes & réflexions</h2></div><div class="reading"><blockquote>« De l'infiniment petit à l'immensément grand, les formes se répondent. Ce ne sont pas des preuves, mais des invitations à regarder autrement. »</blockquote><p>L’ÂME DE L’ATOME — L’ATOME DE L’ÂME est une œuvre de regard, de passage et de question. Elle explore les correspondances comme un langage artistique, poétique et symbolique.</p><p class="signature">— Vegan Stratégik</p></div></div></section>
 <section id="experiences" class="section dark"><div class="shell"><div class="sectionhead"><div class="eyebrow">Œuvre vivante</div><h2>Expériences interactives</h2><p class="intro">Un premier espace pour laisser l'œuvre ouvrir des questions. D'autres expériences pourront s'ajouter progressivement.</p></div><div class="experience"><div class="eyebrow">Une question pour traverser</div><p id="prompt">Quelle forme du vivant te rappelle un paysage cosmique ?</p><button class="btn" id="next-question">Une autre question ↻</button></div></div></section><section id="passage" class="section light"><div class="shell"><div class="sectionhead"><div class="eyebrow">Sphère V</div><h2>Le Passage</h2><p class="intro">Un seuil entre deux perceptions. Observer un détail, changer d'échelle, revenir à l'ensemble : l'œuvre se découvre par traversées successives.</p></div><div class="buttons"><a class="btn" href="#experiences">Traverser par une question →</a></div></div></section>
 <section id="communaute" class="section dark"><div class="shell"><div class="sectionhead"><div class="eyebrow">Œuvre en devenir</div><h2>Communauté</h2><p class="intro">Un espace destiné aux échanges et aux regards des visiteurs. Les contributions publiques seront ajoutées dans une prochaine étape.</p></div></div></section>
@@ -499,10 +504,15 @@ const update=()=>{
  }
  const visible=new Set(shown);
  for(const card of cards){card.hidden=!visible.has(card);card.setAttribute('aria-label',select.value?'Agrandir : '+(card.querySelector('img')?.alt||'Œuvre'):'Ouvrir la collection : '+(card.dataset.collection||'Sans collection'));}
+ const viewTools=document.getElementById('collection-view-tools');
+ const viewCount=document.getElementById('collection-view-count');
+ viewTools.hidden=!select.value;
+ viewCount.textContent=shown.length+' œuvre'+(shown.length===1?'':'s');
  if(select.value==='__all__')status.textContent=shown.length+' œuvre(s) affichée(s).';
  else if(select.value)status.textContent=shown.length+' œuvre(s) dans « '+select.value+' ».';
  else status.textContent=shown.length+' collection(s) · une image chacune.';
 };
+document.getElementById('back-to-collections').addEventListener('click',()=>{search.value='';select.value='';update();document.getElementById('images').scrollIntoView({behavior:'smooth',block:'start'})});
 select.addEventListener('change',update);search.addEventListener('input',update);update();
 }
 </script><script id="eclats-real-menu-js">
