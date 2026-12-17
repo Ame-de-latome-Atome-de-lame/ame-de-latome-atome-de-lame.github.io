@@ -486,7 +486,7 @@ document.getElementById('museum-close').addEventListener('click',()=>museumDialo
 museumDialog.addEventListener('click',e=>{if(e.target===museumDialog)museumDialog.close()});
 function setupMuseumFilters(){
 const cards=[...document.querySelectorAll('#gallery .gallery-card')];
-const select=document.getElementById('museum-filter'),search=document.getElementById('museum-search');
+const select=document.getElementById('museum-filter'),search=document.getElementById('museum-search'),statusLabel=document.getElementById('gallery-status');
 const allOption=select.querySelector('option[value="__all__"]');
 if(allOption)allOption.textContent='Toutes les œuvres ('+cards.length+')';
 [...new Set(cards.map(x=>x.dataset.collection).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr')).forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;select.append(o)});
@@ -508,9 +508,9 @@ const update=()=>{
  const viewCount=document.getElementById('collection-view-count');
  viewTools.hidden=!select.value;
  viewCount.textContent=shown.length+' œuvre'+(shown.length===1?'':'s');
- if(select.value==='__all__')status.textContent=shown.length+' œuvre(s) affichée(s).';
- else if(select.value)status.textContent=shown.length+' œuvre(s) dans « '+select.value+' ».';
- else status.textContent=shown.length+' collection(s) · une image chacune.';
+ if(select.value==='__all__')statusLabel.textContent=shown.length+' œuvre(s) affichée(s).';
+ else if(select.value)statusLabel.textContent=shown.length+' œuvre(s) dans « '+select.value+' ».';
+ else statusLabel.textContent=shown.length+' collection(s) · une image chacune.';
 };
 document.getElementById('back-to-collections').addEventListener('click',()=>{search.value='';select.value='';update();document.getElementById('images').scrollIntoView({behavior:'smooth',block:'start'})});
 select.addEventListener('change',update);search.addEventListener('input',update);update();
